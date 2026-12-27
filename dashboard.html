@@ -6,7 +6,7 @@
   <title>Dashboard - CompanyFlow</title>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="supabaseClient.js"></script>
+  <script src="supabase.js"></script>
 
   <style>
     * {
@@ -732,7 +732,7 @@
     const {
       data: profile,
       error: profileError
-    } = await supabase
+    } = await supabaseClient
       .from("profiles")
       .select("company_id")
       .eq("id", currentUser.id)
@@ -756,7 +756,7 @@
     const {
       data: company,
       error: companyError
-    } = await supabase
+    } = await supabaseClient
       .from("companies")
       .select("id, name, email, plan")
       .eq("id", currentCompanyId)
@@ -798,7 +798,7 @@
     const {
       count,
       error
-    } = await supabase
+    } = await supabaseClient
       .from(tableName)
       .select("*", {
         count: "exact",
@@ -843,7 +843,7 @@
     const {
       count: unread,
       error: notificationError
-    } = await supabase
+    } = await supabaseClient
       .from("notifications")
       .select("*", {
         count: "exact",
@@ -905,7 +905,7 @@
     const {
       data,
       error
-    } = await supabase
+    } = await supabaseClient
       .from("transactions")
       .select(
         "amount, type"
@@ -976,7 +976,7 @@
     const {
       data,
       error
-    } = await supabase
+    } = await supabaseClient
       .from("tasks")
       .select("*")
       .eq(
@@ -1053,7 +1053,7 @@
     const {
       data,
       error
-    } = await supabase
+    } = await supabaseClient
       .from("meetings")
       .select("*")
       .eq(
@@ -1133,7 +1133,7 @@
     const {
       data,
       error
-    } = await supabase
+    } = await supabaseClient
       .from("attendance")
       .select("*")
       .eq(
@@ -1222,7 +1222,7 @@
     const {
       data,
       error
-    } = await supabase
+    } = await supabaseClient
       .from("products")
       .select(
         "stock_quantity, low_stock_alert"
